@@ -7,14 +7,16 @@ const PORT = 3000;
 
 // Middleware to add Content-Security-Policy header
 app.use((req, res, next) => {
-  const policyName = req.query.policy || 'default';
+  const policyName = req.query.policy;
 
-  const policyPath = path.join(__dirname, 'policy', `${policyName}.txt`);
-  if (fs.existsSync(policyPath)) {
-    const policy = fs.readFileSync(policyPath, 'utf-8');
-    res.setHeader('Content-Security-Policy', policy);
-  } else {
-    console.warn(`Policy file not found: ${policyPath}`);
+  if (policyName) {
+    const policyPath = path.join(__dirname, 'policy', `${policyName}.txt`);
+    if (fs.existsSync(policyPath)) {
+      const policy = fs.readFileSync(policyPath, 'utf-8');
+      res.setHeader('Content-Security-Policy', policy);
+    } else {
+      console.warn(`Policy file not found: ${policyPath}`);
+    }
   }
 
   next();
