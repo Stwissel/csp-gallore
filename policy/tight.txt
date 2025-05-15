@@ -1,1 +1,1 @@
-default-src 'self';
+default-src 'self'; img-src https://fastly.picsum.photos https://picsum.photos
